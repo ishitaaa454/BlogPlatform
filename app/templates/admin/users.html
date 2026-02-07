@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<div class="admin-users">
+    <h1>Manage Users</h1>
+    
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users.items %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role.name if user.role else 'No role' }}</td>
+                    <td>
+                        {% if user.is_active %}
+                            <span class="badge badge-success">Active</span>
+                        {% else %}
+                            <span class="badge badge-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin.toggle_user_active', id=user.id) }}" style="display: inline;">
+                            <button type="submit" class="btn btn-sm">
+                                {% if user.is_active %}Deactivate{% else %}Activate{% endif %}
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ url_for('admin.set_user_role', id=user.id) }}" style="display: inline;">
+                            <select name="role" onchange="this.form.submit()">
+                                <option value="">No role</option>
+                                <option value="user" {% if user.role and user.role.name == 'user' %}selected{% endif %}>User</option>
+                                <option value="moderator" {% if user.role and user.role.name == 'moderator' %}selected{% endif %}>Moderator</option>
+                                <option value="admin" {% if user.role and user.role.name == 'admin' %}selected{% endif %}>Admin</option>
+                            </select>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div class="pagination">
+        {% if users.has_prev %}
+            <a href="{{ url_for('admin.users', page=users.prev_num) }}" class="btn">Previous</a>
+        {% endif %}
+        <span>Page {{ users.page }} of {{ users.pages }}</span>
+        {% if users.has_next %}
+            <a href="{{ url_for('admin.users', page=users.next_num) }}" class="btn">Next</a>
+        {% endif %}
+    </div>
+    
+    <a href="{{ url_for('admin.dashboard') }}" class="btn">Back to Dashboard</a>
+</div>
+{% endblock %}

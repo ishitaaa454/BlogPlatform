@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <h1>Admin Dashboard</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <p class="stat-number">{{ stats.total_users }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Posts</h3>
+            <p class="stat-number">{{ stats.total_posts }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Published Posts</h3>
+            <p class="stat-number">{{ stats.published_posts }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Draft Posts</h3>
+            <p class="stat-number">{{ stats.draft_posts }}</p>
+        </div>
+    </div>
+    
+    <div class="admin-links">
+        <a href="{{ url_for('admin.users') }}" class="btn">Manage Users</a>
+        <a href="{{ url_for('admin.posts') }}" class="btn">Manage Posts</a>
+    </div>
+</div>
+{% endblock %}

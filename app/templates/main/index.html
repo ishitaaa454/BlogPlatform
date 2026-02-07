@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="homepage">
+    <h1>Welcome to Blog Platform</h1>
+    <div class="recent-posts">
+        <h2>Recent Posts</h2>
+        {% if posts %}
+            {% for post in posts %}
+                <article class="post-preview">
+                    <h3><a href="{{ url_for('posts.detail', slug=post.slug) }}">{{ post.title }}</a></h3>
+                    <div class="post-meta">
+                        <span>By <a href="{{ url_for('main.profile', username=post.author.username) }}">{{ post.author.username }}</a></span>
+                        <span>{{ post.published_at.strftime('%B %d, %Y') if post.published_at else '' }}</span>
+                        <span>{{ post.view_count }} views</span>
+                    </div>
+                    {% if post.excerpt %}
+                        <p class="post-excerpt">{{ post.excerpt }}</p>
+                    {% endif %}
+                    <a href="{{ url_for('posts.detail', slug=post.slug) }}" class="btn btn-sm">Read More</a>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p>No posts yet. Check back soon!</p>
+        {% endif %}
+    </div>
+    <div class="homepage-actions">
+        <a href="{{ url_for('posts.index') }}" class="btn">View All Posts</a>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('posts.new') }}" class="btn btn-primary">Create New Post</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

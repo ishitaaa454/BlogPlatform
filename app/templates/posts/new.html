@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}New Post{% endblock %}
+
+{% block content %}
+<div class="post-form-container">
+    <h1>Create New Post</h1>
+    <form method="POST" class="post-form">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.title.label }}
+            {{ form.title(class="form-control") }}
+            {% if form.title.errors %}
+                <div class="error-message">{{ form.title.errors[0] }}</div>
+            {% endif %}
+        </div>
+        <div class="form-group">
+            {{ form.excerpt.label }}
+            {{ form.excerpt(class="form-control", rows=3) }}
+            {% if form.excerpt.errors %}
+                <div class="error-message">{{ form.excerpt.errors[0] }}</div>
+            {% endif %}
+        </div>
+        <div class="form-group">
+            {{ form.content.label }}
+            {{ form.content(class="form-control", rows=15) }}
+            <small class="form-text">You can use Markdown syntax.</small>
+            {% if form.content.errors %}
+                <div class="error-message">{{ form.content.errors[0] }}</div>
+            {% endif %}
+        </div>
+        <div class="form-group">
+            {{ form.tags.label }}
+            {{ form.tags(class="form-control") }}
+            <small class="form-text">Separate tags with commas.</small>
+            {% if form.tags.errors %}
+                <div class="error-message">{{ form.tags.errors[0] }}</div>
+            {% endif %}
+        </div>
+        <div class="form-group">
+            {{ form.status.label }}
+            {{ form.status(class="form-control") }}
+            {% if form.status.errors %}
+                <div class="error-message">{{ form.status.errors[0] }}</div>
+            {% endif %}
+        </div>
+        <div class="form-group">
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('posts.index') }}" class="btn">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
